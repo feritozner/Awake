@@ -15,14 +15,14 @@ go build -ldflags="-s -w -H=windowsgui" -o Awake.exe ./cmd/awake
 ### On Linux / WSL (Cross-Compile for Windows)
 
 ```bash
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w -H=windowsgui" -o bin/Awake.exe ./cmd/awake
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w -H=windowsgui" -o Awake.exe ./cmd/awake
 ```
 
 > `-H=windowsgui` builds Awake as a pure background GUI application so no console window opens when launched.
 
 ## Usage
 
-1. **Launch:** Double-click `bin/Awake.exe`. No terminal window opens; an icon appears in the bottom-right Windows System Tray (check the hidden icons `^` overflow menu on Windows 11 if needed).
+1. **Launch:** Double-click `Awake.exe`. No terminal window opens; an icon appears in the bottom-right Windows System Tray (check the hidden icons `^` overflow menu on Windows 11 if needed).
 2. **Automatic Operation:**
    - While you use your mouse normally, Awake stays passive in the background.
    - After the configured inactivity period (**10 seconds** by default), the cursor moves to the center of the primary screen and slowly rotates in a circle.
@@ -46,5 +46,15 @@ Awake/
 │   ├── tray/            # Windows system tray window, menus & dynamic icons
 │   └── winapi/          # Low-level Win32 API bindings (user32/shell32/gdi32/kernel32)
 ├── go.mod
+├── LICENSE
 └── README.md
 ```
+
+## Disclaimer
+
+- **Online Games & Anti-Cheat Systems:** Awake generates synthetic mouse input via the Windows `SendInput` API (`LLMHF_INJECTED`) and moves the cursor in a regular mathematical pattern. Anti-cheat solutions (such as Riot Vanguard, Easy Anti-Cheat, BattlEye, FACEIT AC, RICOCHET, and VAC) may flag synthetic input or automated movement as macroing or anti-AFK automation. **Always stop or exit Awake before launching online or anti-cheat-protected games.** The author assumes no responsibility for game kicks, suspensions, or account bans.
+- **Corporate Environments, EDR & Policy Compliance:** Endpoint Detection and Response (EDR), DLP, and employee monitoring tools may detect synthetic mouse movement or sleep-prevention calls (`SetThreadExecutionState`). Preventing automatic screen lock or idle timeouts may violate your organization's Acceptable Use Policy (AUP) or security compliance rules. Use this tool only on systems where you have explicit authorization. The author is not liable for any disciplinary, legal, or policy-related consequences resulting from its use.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE) — provided **"AS IS"**, without warranty or liability of any kind.
